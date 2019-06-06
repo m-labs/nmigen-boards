@@ -78,6 +78,7 @@ class ICEBreakerPlatform(LatticeICE40Platform):
         with products.extract("{}.bin".format(name)) as bitstream_filename:
             subprocess.run([iceprog, bitstream_filename], check=True)
 
+
 if __name__ == "__main__":
     from ._blinky import Blinky
     p = ICEBreakerPlatform()
