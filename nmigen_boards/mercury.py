@@ -143,7 +143,7 @@ class MercuryPlatform(XilinxSpartan3APlatform):
 
     # The remaining peripherals only make sense w/ the Baseboard installed.
     # See: http://www.micro-nova.com/mercury-baseboard/
-    user_sw = [
+    _user_sw = [
         Resource("user_sw", 0, Pins("1", dir="i", conn=("gpio", 0)),
                  Attrs(IOSTANDARD="LVTTL")),
         Resource("user_sw", 1, Pins("2", dir="i", conn=("gpio", 0)),
@@ -162,7 +162,7 @@ class MercuryPlatform(XilinxSpartan3APlatform):
                  Attrs(IOSTANDARD="LVTTL"))
     ]
 
-    user_btn = [
+    _user_btn = [
         Resource("user_btn", 1, Pins("1", dir="i", conn=("input", 0)),
                  Attrs(IOSTANDARD="LVTTL")),
         Resource("user_btn", 2, Pins("2", dir="i", conn=("input", 0)),
@@ -173,7 +173,7 @@ class MercuryPlatform(XilinxSpartan3APlatform):
                  Attrs(IOSTANDARD="LVTTL"))
     ]
 
-    vga = [
+    _vga = [
         Resource("vga_out", 0,
             Subsignal("hsync", PinsN("led_0:3", dir="o")),
             Subsignal("vsync", PinsN("led_0:4", dir="o")),
@@ -185,12 +185,12 @@ class MercuryPlatform(XilinxSpartan3APlatform):
         )
     ]
 
-    extclk = [
+    _extclk = [
         Resource("extclk", 0, Pins("1", dir="i", conn=("clkio", 1)),
                  Attrs(IOSTANDARD="LVCMOS33"))
     ]
 
-    sevenseg = [
+    _sevenseg = [
         Resource("sevenseg", 0,
              Subsignal("a", PinsN("13", dir="o", conn=("gpio", 0))),
              Subsignal("b", PinsN("14", dir="o", conn=("gpio", 0))),
@@ -206,7 +206,7 @@ class MercuryPlatform(XilinxSpartan3APlatform):
         )
     ]
 
-    ps2 = [
+    _ps2 = [
         Resource("ps2", 0,
              Subsignal("clk", Pins("2", dir="io", conn=("led", 0))),
              Subsignal("data", Pins("1", dir="io", conn=("led", 0))),
@@ -214,7 +214,7 @@ class MercuryPlatform(XilinxSpartan3APlatform):
         )
     ]
 
-    audio = [
+    _audio = [
         Resource("audio", 0,
              Subsignal("l", Pins("30", dir="o", conn=("gpio", 0))),
              Subsignal("r", Pins("29", dir="o", conn=("gpio", 0))),
@@ -222,16 +222,17 @@ class MercuryPlatform(XilinxSpartan3APlatform):
         )
     ]
 
+    baseboard_sram = _user_btn + _vga + _extclk + _ps2
+
+    baseboard_no_sram = _user_sw + _user_btn + _vga + _extclk + _sevenseg + \
+                        _ps2 + _audio
+
     def toolchain_program(self, products, name):
         # https://github.com/cr1901/mercpcl
         mercpcl = os.environ.get("MERCPCL", "mercpcl")
         with products.extract("{}.bin".format(name)) as bitstream_filename:
             subprocess.check_call([mercpcl, bitstream_filename])
 
-    # Convenience method to connect all baseboard I/O at once.
-    def connect_baseboard(self):
-        self.add_resources(self.user_sw + self.user_btn + self.vga +
-                           self.extclk + self.sevenseg + self.ps2 + self.audio)
 
 if __name__ == "__main__":
     from ._blinky import Blinky
