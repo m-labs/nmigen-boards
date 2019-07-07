@@ -10,6 +10,21 @@ __all__ = ["MercuryPlatform"]
 
 
 class MercuryPlatform(XilinxSpartan3APlatform):
+    """
+    Original Mercury Board from Micro-Nova: https://www.micro-nova.com
+
+    Mercury Manual: https://www.micro-nova.com/s/mercury_rm.pdf
+    Mercury Schematic: https://www.micro-nova.com/s/mercury_schematic.pdf
+
+    The Mercury board is often paired with an extension board called the
+    Baseboard, which provides an ample set of I/O for FPGA beginners.
+
+    Baseboard Manual: https://www.micro-nova.com/s/baseboard_rm.pdf
+    Baseboard Schematics: https://www.micro-nova.com/s/baseboard_schematic.pdf
+
+    Mercury and Baseboard Resources: https://www.micro-nova.com/resources-mercury
+    """
+
     device  = "xc3s200a"
     package = "vq100"
     speed   = "4"
