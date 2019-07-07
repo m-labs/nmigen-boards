@@ -5,11 +5,14 @@ from nmigen.build import *
 from nmigen.vendor.xilinx_spartan_3_6 import *
 from .dev import *
 
+
 __all__ = ["MercuryPlatform"]
+
+
 class MercuryPlatform(XilinxSpartan3APlatform):
-    device = "xc3s200a"
+    device  = "xc3s200a"
     package = "vq100"
-    speed = "4"
+    speed   = "4"
 
     resources = [
         Resource("clk50", 0, Pins("P43", dir="i"),
