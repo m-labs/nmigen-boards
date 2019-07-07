@@ -177,33 +177,33 @@ class MercuryPlatform(XilinxSpartan3APlatform):
 
     sevenseg = [
         Resource("sevenseg", 0,
-                 Subsignal("a", PinsN("13", dir="o", conn=("gpio", 0))),
-                 Subsignal("b", PinsN("14", dir="o", conn=("gpio", 0))),
-                 Subsignal("c", PinsN("15", dir="o", conn=("gpio", 0))),
-                 Subsignal("d", PinsN("16", dir="o", conn=("gpio", 0))),
-                 Subsignal("e", PinsN("17", dir="o", conn=("gpio", 0))),
-                 Subsignal("f", PinsN("18", dir="o", conn=("gpio", 0))),
-                 Subsignal("g", PinsN("19", dir="o", conn=("gpio", 0))),
-                 Subsignal("dp", PinsN("20", dir="o", conn=("gpio", 0))),
-                 Subsignal("en", Pins("9 10 11 12", dir="o",
-                                      conn=("gpio", 0))),
-                 Attrs(IOSTANDARD="LVTTL")
+             Subsignal("a", PinsN("13", dir="o", conn=("gpio", 0))),
+             Subsignal("b", PinsN("14", dir="o", conn=("gpio", 0))),
+             Subsignal("c", PinsN("15", dir="o", conn=("gpio", 0))),
+             Subsignal("d", PinsN("16", dir="o", conn=("gpio", 0))),
+             Subsignal("e", PinsN("17", dir="o", conn=("gpio", 0))),
+             Subsignal("f", PinsN("18", dir="o", conn=("gpio", 0))),
+             Subsignal("g", PinsN("19", dir="o", conn=("gpio", 0))),
+             Subsignal("dp", PinsN("20", dir="o", conn=("gpio", 0))),
+             Subsignal("en", Pins("9 10 11 12", dir="o",
+                                  conn=("gpio", 0))),
+             Attrs(IOSTANDARD="LVTTL")
         )
     ]
 
     ps2 = [
         Resource("ps2", 0,
-                 Subsignal("clk", Pins("2", dir="io", conn=("led", 0))),
-                 Subsignal("data", Pins("1", dir="io", conn=("led", 0))),
-                 Attrs(IOSTANDARD="LVTTL")
+             Subsignal("clk", Pins("2", dir="io", conn=("led", 0))),
+             Subsignal("data", Pins("1", dir="io", conn=("led", 0))),
+             Attrs(IOSTANDARD="LVTTL")
         )
     ]
 
     audio = [
         Resource("audio", 0,
-                 Subsignal("l", Pins("30", dir="o", conn=("gpio", 0))),
-                 Subsignal("r", Pins("29", dir="o", conn=("gpio", 0))),
-                 Attrs(IOSTANDARD="LVTTL")
+             Subsignal("l", Pins("30", dir="o", conn=("gpio", 0))),
+             Subsignal("r", Pins("29", dir="o", conn=("gpio", 0))),
+             Attrs(IOSTANDARD="LVTTL")
         )
     ]
 
@@ -211,7 +211,7 @@ class MercuryPlatform(XilinxSpartan3APlatform):
         # https://github.com/cr1901/mercpcl
         mercpcl = os.environ.get("MERCPCL", "mercpcl")
         with products.extract("{}.bin".format(name)) as bitstream_filename:
-            subprocess.run([mercpcl, bitstream_filename], check=True)
+            subprocess.check_call([mercpcl, bitstream_filename])
 
     # Convenience method to connect all baseboard I/O at once.
     def connect_baseboard(self):
@@ -222,5 +222,4 @@ if __name__ == "__main__":
     from ._blinky import Blinky
     p = MercuryPlatform()
     p.add_resources(p.leds)
-    p.build(Blinky("clk50"), do_program=True,
-            script_after_run=r"""-opt_mode AREA""")
+    p.build(Blinky("clk50"), do_program=True)
