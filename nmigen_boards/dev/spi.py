@@ -4,7 +4,7 @@ from nmigen.build import *
 __all__ = ["SPIResource"]
 
 
-def SPIResource(name_or_number, number=None, *, cs, clk, mosi, miso, int=None, reset=None, attrs=None, role="host"):
+def SPIResource(*args, cs, clk, mosi, miso, int=None, reset=None, attrs=None, role="host"):
     assert role in ("host", "device")
 
     io = []
@@ -30,4 +30,4 @@ def SPIResource(name_or_number, number=None, *, cs, clk, mosi, miso, int=None, r
             io.append(Subsignal("reset", Pins(reset, dir="i", assert_width=1)))
     if attrs is not None:
         io.append(attrs)
-    return Resource.family(name_or_number, number, default_name="spi", ios=io)
+    return Resource.family(*args, default_name="spi", ios=io)
