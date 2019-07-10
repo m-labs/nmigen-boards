@@ -4,25 +4,30 @@ from nmigen.build import *
 __all__ = ["SPIResource"]
 
 
-def SPIResource(number, *, cs, clk, mosi, miso, int=None, reset=None, attrs=None, name="spi", role="host"):
-    def get_dir(host_out=True):
-        if host_out:
-            return "o" if role == "host" else "i"
-        else:
-            return "i" if role == "host" else "o"
-        
-    if role not in ["host", "device"]:
-        raise ValueError("Argument \"role\" must be \"host\" or \"device\", not {}.".format(role))
-    
+def SPIResource(name_or_number, number=None, *, cs, clk, mosi, miso, int=None, reset=None, attrs=None, role="host"):
+    assert role in ("host", "device")
+
     io = []
-    io.append(Subsignal("cs", PinsN(cs, dir=get_dir())))
-    io.append(Subsignal("clk", Pins(clk, dir=get_dir())))
-    io.append(Subsignal("mosi", Pins(mosi, dir=get_dir())))
-    io.append(Subsignal("miso", Pins(miso, dir=get_dir(False))))
-    if role == "host" and int is not None:  # Only makes sense for host to be interrupted.
-        io.append(Subsignal("int", Pins(int, dir="i")))
+    if role == "host":
+        io.append(Subsignal("cs", PinsN(cs, dir="o")))
+        io.append(Subsignal("clk", Pins(clk, dir="o", assert_width=1)))
+        io.append(Subsignal("mosi", Pins(mosi, dir="o", assert_width=1)))
+        io.append(Subsignal("miso", Pins(miso, dir="i", assert_width=1)))
+    else:  # device
+        io.append(Subsignal("cs", PinsN(cs, dir="i", assert_width=1)))
+        io.append(Subsignal("clk", Pins(clk, dir="i", assert_width=1)))
+        io.append(Subsignal("mosi", Pins(mosi, dir="i", assert_width=1)))
+        io.append(Subsignal("miso", Pins(miso, dir="oe", assert_width=1)))
+    if int is not None:
+        if role == "host":
+            io.append(Subsignal("int", Pins(int, dir="i")))
+        else:
+            io.append(Subsignal("int", Pins(int, dir="oe", assert_width=1)))
     if reset is not None:
-        io.append(Subsignal("reset", Pins(reset, dir=get_dir())))
+        if role == "host":
+            io.append(Subsignal("reset", Pins(reset, dir="o")))
+        else:
+            io.append(Subsignal("reset", Pins(reset, dir="i", assert_width=1)))
     if attrs is not None:
         io.append(attrs)
-    return Resource(name, number, *io)
+    return Resource.family(name_or_number, number, default_name="spi", ios=io)
