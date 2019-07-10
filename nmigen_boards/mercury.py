@@ -38,39 +38,24 @@ class MercuryPlatform(XilinxSpartan3APlatform):
 
         # The serial interface and flash memory have a shared SPI bus.
         # FPGA is secondary.
-        Resource("spiserial", 0,
-            Subsignal("cs", PinsN("P39", dir="i")),
-            Subsignal("clk", Pins("P53", dir="i")),
-            Subsignal("mosi", Pins("P46", dir="i")),
-            Subsignal("miso", Pins("P51", dir="o")),
-            Attrs(IOSTANDARD="LVTTL")
+        SPIResource("spiserial", 0,
+            cs="P39", clk="P53", mosi="P46", miso="P51",
+            attrs=Attrs(IOSTANDARD="LVTTL"),
+            role="device"
         ),
 
         # FPGA is primary.
         *SPIFlashResources(0,
             cs="P27", clk="P53", mosi="P46", miso="P51",
-            attrs=Attrs(IO_STANDARD="LVTTL")
+            attrs=Attrs(IOSTANDARD="LVTTL")
         ),
 
         # ADC over SPI- FPGA is primary.
-        Resource("adc", 0,
-            Subsignal("cs", PinsN("P12", dir="o")),
-            Subsignal("clk", Pins("P9", dir="o")),
-            Subsignal("mosi", Pins("P10", dir="o")),
-            Subsignal("miso", Pins("P21", dir="i")),
-            Attrs(IOSTANDARD="LVTTL")
+        SPIResource("adc", 0,
+            cs="P12", clk="P9", mosi="P10", miso="P21",
+            attrs=Attrs(IOSTANDARD="LVTTL"),
+            role="host"
         ),
-
-        # GPIO control- SRAM and connectors are shared: these pins control how
-        # to access each. Recommended to combine with gpio_sram_bus extension,
-        # since these pins are related but not exposed on connectors.
-        Resource("gpio_ctl", 0,
-            Subsignal("ce", PinsN("P3", dir="o")),  # Memory chip-enable.
-            # Called MEM_CEN in schematic.
-            Subsignal("bussw_oe", Pins("P30N", dir="o")),  # 5V tolerant GPIO
-            # is shared w/ memory using this pin.
-            Attrs(IOSTANDARD="LVTTL", SLEW="FAST")
-        )
     ]
 
     # Perhaps define some connectors as having a specific purpose- i.e. a 5V GPIO
@@ -106,11 +91,12 @@ class MercuryPlatform(XilinxSpartan3APlatform):
                  Attrs(IOSTANDARD="LVTTL")),
     ]
 
-    # SRAM and 5V-tolerant I/O share a parallel bus on 200k gate version.
-    # The SRAM controller needs to take care of switching the bus between
-    # the two. Meant to be Cat() into one GPIO bus, and combined with gpio_ctl.
-    gpio_sram = [
+    gpio_sram_bus = [
         Resource("gpio_sram_bus", 0,
+            Subsignal("ce", PinsN("P3", dir="o")),  # Memory chip-enable.
+            # Called MEM_CEN in schematic.
+            Subsignal("bussw_oe", Pins("P30N", dir="o")),  # 5V tolerant GPIO
+            # is shared w/ memory using this pin.
             Subsignal("a", Pins(""" 1  2  3  4  5  6  7  8  9 10
                                    11 12 13 14 15 16 17 18 19 20""", dir="o",
                                 conn=("gpio", 0))),
