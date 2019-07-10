@@ -26,7 +26,7 @@ def UARTResource(*args, rx, tx, rts=None, cts=None, dtr=None, dsr=None, dcd=None
     return Resource.family(*args, default_name="uart", ios=io)
 
 
-def IrDAResource(*args, rx, tx, en=None, sd=None, attrs=None):
+def IrDAResource(number, *, rx, tx, en=None, sd=None, attrs=None):
     # Exactly one of en (active-high enable) or sd (shutdown, active-low enable) should
     # be specified, and it is mapped to a logic level en subsignal.
     assert (en is not None) ^ (sd is not None)
@@ -39,4 +39,4 @@ def IrDAResource(*args, rx, tx, en=None, sd=None, attrs=None):
         io.append(Subsignal("en", PinsN(sd, dir="o")))
     if attrs is not None:
         io.append(attrs)
-    return Resource.family(*args, default_name="irda", ios=io)
+    return Resource("irda", number, *io)
