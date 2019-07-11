@@ -38,7 +38,7 @@ class MercuryPlatform(XilinxSpartan3APlatform):
 
         # The serial interface and flash memory have a shared SPI bus.
         # FPGA is secondary.
-        SPIResource("spiserial", 0,
+        SPIResource("spi_serial", 0,
             cs="P39", clk="P53", mosi="P46", miso="P51",
             attrs=Attrs(IOSTANDARD="LVTTL"),
             role="device"
@@ -51,7 +51,7 @@ class MercuryPlatform(XilinxSpartan3APlatform):
         ),
 
         # ADC over SPI- FPGA is primary.
-        SPIResource("adc", 0,
+        SPIResource("spi_adc", 0,
             cs="P12", clk="P9", mosi="P10", miso="P21",
             attrs=Attrs(IOSTANDARD="LVTTL"),
             role="host"
