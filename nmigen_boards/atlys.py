@@ -5,6 +5,7 @@ from nmigen.build import *
 from nmigen.vendor.xilinx_spartan_3_6 import *
 from .dev import *
 
+
 __all__ = ["AtlysPlatform"]
 
 
@@ -15,6 +16,12 @@ class AtlysPlatform(XilinxSpartan6Platform):
     device     = "xc6slx45"
     package    = "csg324"
     speed      = "3"
+
+    def __init__(self, JP12="2V5"):
+        super().__init__()
+        
+        assert JP12 in ["2V5", "3V3"]
+        self._JP12 = JP12
 
     def bank2_iostandard(self):
         return "LVCMOS25" if self._JP12 == "2V5" else "LVCMOS33"
@@ -204,12 +211,6 @@ class AtlysPlatform(XilinxSpartan6Platform):
             "V16 - V15 V13 - N11 T11 - V12 P11 - N9  V11 - T10 - - - - V10 - T8  N8  - V8  V7  - P8  V6  - T7  P7  - V5 "
         ),
     ]
-
-    def __init__(self, JP12="2V5"):
-        super().__init__()
-
-        assert(JP12 in ["2V5", "3V3"])
-        self._JP12 = JP12
 
     def toolchain_program(self, products, name):
         with products.extract("{}.bit".format(name)) as bitfile:
