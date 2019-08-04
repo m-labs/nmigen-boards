@@ -10,9 +10,10 @@ __all__ = ["ICEBreakerPlatform"]
 
 
 class ICEBreakerPlatform(LatticeICE40Platform):
-    device     = "iCE40UP5K"
-    package    = "SG48"
-    resources  = [
+    device      = "iCE40UP5K"
+    package     = "SG48"
+    default_clk = "clk12"
+    resources   = [
         Resource("clk12", 0, Pins("35", dir="i"),
                  Clock(12e6), Attrs(GLOBAL="1", IO_STANDARD="SB_LVCMOS33")),
 
@@ -35,9 +36,9 @@ class ICEBreakerPlatform(LatticeICE40Platform):
         ),
     ]
     connectors = [
-        Connector("pmod", 0, "4 2 47 45 - -  3 48 46 44 - -"),  # PMOD1A
+        Connector("pmod", 0, " 4  2 47 45 - -  3 48 46 44 - -"),  # PMOD1A
         Connector("pmod", 1, "43 38 34 31 - - 42 36 32 28 - -"), # PMOD1B
-        Connector("pmod", 2, "27 25 21 19 - -  26 23 20 18 - -"), # PMOD2
+        Connector("pmod", 2, "27 25 21 19 - - 26 23 20 18 - -"), # PMOD2
     ]
     # The attached LED/button section can be either used standalone or as a PMOD.
     # Attach to platform using:
@@ -78,11 +79,11 @@ class ICEBreakerPlatform(LatticeICE40Platform):
     def toolchain_program(self, products, name):
         iceprog = os.environ.get("ICEPROG", "iceprog")
         with products.extract("{}.bin".format(name)) as bitstream_filename:
-            subprocess.run([iceprog, bitstream_filename], check=True)
+            subprocess.check_call([iceprog, bitstream_filename])
 
 
 if __name__ == "__main__":
     from ._blinky import Blinky
     p = ICEBreakerPlatform()
     p.add_resources(p.break_off_pmod)
-    p.build(Blinky("clk12"), do_program=True)
+    p.build(Blinky(), do_program=True)
