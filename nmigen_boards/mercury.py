@@ -29,6 +29,7 @@ class MercuryPlatform(XilinxSpartan3APlatform):
     package = "vq100"
     speed   = "4"
 
+    default_clk = "clk50"
     resources = [
         Resource("clk50", 0, Pins("P43", dir="i"),
                  Attrs(IOSTANDARD="LVCMOS33"), Clock(50e6)),
@@ -38,10 +39,9 @@ class MercuryPlatform(XilinxSpartan3APlatform):
 
         # The serial interface and flash memory have a shared SPI bus.
         # FPGA is secondary.
-        SPIResource("spi_serial", 0,
+        SPIResource("spi_serial", 0, role="device",
             cs="P39", clk="P53", mosi="P46", miso="P51",
             attrs=Attrs(IOSTANDARD="LVTTL"),
-            role="device"
         ),
 
         # FPGA is primary.
@@ -51,10 +51,9 @@ class MercuryPlatform(XilinxSpartan3APlatform):
         ),
 
         # ADC over SPI- FPGA is primary.
-        SPIResource("spi_adc", 0,
+        SPIResource("spi_adc", 0, role="host",
             cs="P12", clk="P9", mosi="P10", miso="P21",
             attrs=Attrs(IOSTANDARD="LVTTL"),
-            role="host"
         ),
     ]
 
@@ -62,10 +61,10 @@ class MercuryPlatform(XilinxSpartan3APlatform):
     # bus with data, peripheral-select, and control signals?
     connectors = [
         Connector("gpio", 0, """P59 P60 P61 P62 P64 P57
-                        P56 P52 P50 P49 P85 P84
-                        P83 P78 P77 P65 P70 P71
-                        P72 P73 P5 P4 P6 P98
-                        P94 P93 P90 P89 P88 P86"""),  # 5V I/O- LVTTL.
+                                P56 P52 P50 P49 P85 P84
+                                P83 P78 P77 P65 P70 P71
+                                P72 P73 P5  P4  P6  P98
+                                P94 P93 P90 P89 P88 P86"""),  # 5V I/O- LVTTL.
         Connector("dio", 0, "P20 P32 P33 P34 P35 P36 P37"),  # Fast 3.3V IO
         # (Directly attached to FPGA)- LVCMOS33.
         Connector("clkio", 0, "P40 P44"),  # Clock IO (Can be used as GPIO)-
@@ -208,10 +207,9 @@ class MercuryPlatform(XilinxSpartan3APlatform):
         )
     ]
 
-    baseboard_sram = _user_btn + _vga + _extclk + _ps2
-
-    baseboard_no_sram = _user_sw + _user_btn + _vga + _extclk + _sevenseg + \
-                        _ps2 + _audio
+    baseboard_sram    = _user_btn + _vga + _extclk + _ps2
+    baseboard_no_sram = _user_btn + _vga + _extclk + _ps2 + \
+                        _user_sw + _sevenseg + _audio
 
     def toolchain_program(self, products, name):
         # https://github.com/cr1901/mercpcl
@@ -222,6 +220,6 @@ class MercuryPlatform(XilinxSpartan3APlatform):
 
 if __name__ == "__main__":
     from ._blinky import Blinky
-    p = MercuryPlatform()
-    p.add_resources(p.leds)
-    p.build(Blinky("clk50"), do_program=True)
+    plat = MercuryPlatform()
+    plat.add_resources(plat.leds)
+    plat.build(Blinky(), do_program=True)
