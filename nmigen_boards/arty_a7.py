@@ -10,10 +10,11 @@ __all__ = ["ArtyA7Platform"]
 
 
 class ArtyA7Platform(Xilinx7SeriesPlatform):
-    device     = "xc7a35ti"
-    package    = "csg324"
-    speed      = "1L"
-    resources  = [
+    device      = "xc7a35ti"
+    package     = "csg324"
+    speed       = "1L"
+    default_clk = "clk100"
+    resources   = [
         Resource("clk100", 0, Pins("E3", dir="i"), Clock(100e6), Attrs(IOSTANDARD="LVCMOS33")),
 
         Resource("user_led", 0, Pins("H5",  dir="o"), Attrs(IOSTANDARD="LVCMOS33")),
@@ -135,7 +136,7 @@ class ArtyA7Platform(Xilinx7SeriesPlatform):
             Attrs(IOSTANDARD="LVCMOS33")
         )
     ]
-    connectors = [
+    connectors  = [
         Connector("pmod", 0, "G13 B11 A11 D12 - - D13 B18 A18 K16 - -"), # JA
         Connector("pmod", 1, "E15 E16 D15 C15 - - J17 J18 K15 J15 - -"), # JB
         Connector("pmod", 2, "U12 V12 V10 V11 - - U14 V14 T13 U13 - -"), # JC
@@ -246,5 +247,5 @@ class ArtyA7Platform(Xilinx7SeriesPlatform):
 
 
 if __name__ == "__main__":
-    from ._blinky import build_and_program
-    build_and_program(ArtyA7Platform, "clk100")
+    from ._blinky import Blinky
+    ArtyA7Platform().build(Blinky(), do_program=True)
