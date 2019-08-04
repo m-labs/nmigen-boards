@@ -1,5 +1,5 @@
 import subprocess
-from textwrap import dedent
+import textwrap
 
 from nmigen.build import *
 from nmigen.vendor.xilinx_spartan_3_6 import *
@@ -19,7 +19,8 @@ class AtlysPlatform(XilinxSpartan6Platform):
     def bank2_iostandard(self):
         return "LVCMOS25" if self._JP12 == "2V5" else "LVCMOS33"
 
-    resources  = [
+    default_clk = "clk100"
+    resources   = [
         Resource("clk100"  , 0, Pins("L15",  dir="i"), Attrs(IOSTANDARD="LVCMOS33"), Clock(100e6)), # GCLK
 
         Resource("user_led", 0, Pins("U18",  dir="o"), Attrs(IOSTANDARD="LVCMOS33")),       # LD0
@@ -30,8 +31,6 @@ class AtlysPlatform(XilinxSpartan6Platform):
         Resource("user_led", 5, Pins("D4",   dir="o"), Attrs(IOSTANDARD="LVCMOS33")),       # LD5
         Resource("user_led", 6, Pins("P16",  dir="o"), Attrs(IOSTANDARD="LVCMOS33")),       # LD6
         Resource("user_led", 7, Pins("N12",  dir="o"), Attrs(IOSTANDARD=bank2_iostandard)), # LD7
-
-
 
         Resource("user_btn", 0, PinsN("T15", dir="i"), Attrs(IOSTANDARD=bank2_iostandard)), # RESET
         Resource("reset"   , 0, PinsN("T15", dir="i"), Attrs(IOSTANDARD=bank2_iostandard)), # RESET
@@ -197,7 +196,7 @@ class AtlysPlatform(XilinxSpartan6Platform):
             Attrs(IOSTANDARD="LVCMOS33")
         ),
     ]
-    connectors = [
+    connectors  = [
         Connector("pmod", 0, "T3 R3 P6 N5 - - V9 T9 V4 T4 - -"), # JB
 
         Connector("vhdci", 0, # JC
@@ -214,7 +213,7 @@ class AtlysPlatform(XilinxSpartan6Platform):
 
     def toolchain_program(self, products, name):
         with products.extract("{}.bit".format(name)) as bitfile:
-            cmd = dedent("""
+            cmd = textwrap.dedent("""
                 setMode -bscan
                 setCable -port auto
                 addDevice -p 1 -file "{}"
@@ -225,5 +224,5 @@ class AtlysPlatform(XilinxSpartan6Platform):
 
 
 if __name__ == "__main__":
-    from ._blinky import build_and_program
-    build_and_program(AtlysPlatform, "clk100")
+    from ._blinky import Blinky
+    AtlysPlatform().build(Blinky, do_program=True)
