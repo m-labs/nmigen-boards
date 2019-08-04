@@ -101,16 +101,17 @@ class MercuryPlatform(XilinxSpartan3APlatform):
 
     sram = [
         SRAMResource(0,
-            cs="P3", we="gpio:29",
+            cs="P3", we="gpio_0:29",
             # According to the schematic, A19/Pin 25 on the SRAM is wired to
-            # gpio:20. However, according to the SRAM's datasheet, pin 25 is a
-            # NC. Do not expose for now.
-            a=""" gpio:1  gpio:2  gpio:3  gpio:4  gpio:5  gpio:6  gpio:7
-                  gpio:8  gpio:9 gpio:10 gpio:11 gpio:12 gpio:13 gpio:14
-                 gpio:15 gpio:16 gpio:17 gpio:18 gpio:19""",
-            d="""gpio:21 gpio:22 gpio:23 gpio:24 gpio:25 gpio:26 gpio:27
-                 gpio:28""",
-            Attrs(IOSTANDARD="LVTTL", SLEW="FAST")
+            # gpio-):20. However, according to the SRAM's datasheet, pin 25 is
+            # a NC. Do not expose for now.
+            a=""" gpio_0:1  gpio_0:2  gpio_0:3  gpio_0:4  gpio_0:5  gpio_0:6
+                  gpio_0:7  gpio_0:8  gpio_0:9 gpio_0:10 gpio_0:11 gpio_0:12
+                 gpio_0:13 gpio_0:14 gpio_0:15 gpio_0:16 gpio_0:17 gpio_0:18
+                 gpio_0:19""",
+            d="""gpio_0:21 gpio_0:22 gpio_0:23 gpio_0:24 gpio_0:25 gpio_0:26
+                 gpio_0:27 gpio_0:28""",
+            attrs=Attrs(IOSTANDARD="LVTTL", SLEW="FAST")
         )
     ]
 
@@ -120,11 +121,9 @@ class MercuryPlatform(XilinxSpartan3APlatform):
     # SPI primaries, however, it may be necessary to sacrifice two "high-speed"
     # (DIO, INPUT) pins instead.
     serial = [
-        Resource("uart", 0,
-            Subsignal("tx", Pins("1", dir="o", conn=("dio", 0))),  # FTDI D1
-            Subsignal("rx", Pins("1", dir="i", conn=("input", 1))), # FTDI D0
-            Attrs(IOSTANDARD="LVCMOS33")
-        )
+        # RX: FTDI D0, TX: FTDI D1
+        UARTResource(0, rx="input_0:1", tx="dio_0:1",
+            attrs=Attrs(IOSTANDARD="LVCMOS33"))
     ]
 
     # The remaining peripherals only make sense w/ the Baseboard installed.
