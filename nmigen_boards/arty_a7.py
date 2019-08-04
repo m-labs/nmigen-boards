@@ -119,8 +119,8 @@ class ArtyA7Platform(Xilinx7SeriesPlatform):
             Subsignal("rx_dv",   Pins("G16", dir="i"), Attrs(PULLDOWN="TRUE")),
             Subsignal("rx_er",   Pins("C17", dir="i")),
             Subsignal("rx_data", Pins("D18 E17 E18 G17", dir="i")),
-            Subsignal("rx_col",  Pins("D17", dir="i")),
-            Subsignal("rx_crs",  Pins("G14", dir="i")),
+            Subsignal("col",     Pins("D17", dir="i")),
+            Subsignal("crs",     Pins("G14", dir="i")),
             Attrs(IOSTANDARD="LVCMOS33")
         ),
         Resource("eth_rmii", 0,
