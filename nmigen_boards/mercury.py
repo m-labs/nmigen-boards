@@ -55,6 +55,15 @@ class MercuryPlatform(XilinxSpartan3APlatform):
             cs="P12", clk="P9", mosi="P10", miso="P21",
             attrs=Attrs(IOSTANDARD="LVTTL"),
         ),
+
+        # GPIO/SRAM Control
+        # 5V tolerant GPIO is shared w/ the SRAM (on 200k gate devices) using
+        # this pin. All GPIO except gpio:30 (and gpio:20, though see comment
+        # under SRAMResource) interface to the SRAM. On assertion, this signal
+        # will tristate the level-shifters, preventing any output on the 5V
+        # GPIO pins (including gpio:30 and gpio:20).
+        Resource("bussw_oe", 0, PinsN("P30N", dir="o"),
+            Attrs(IOSTANDARD="LVTTL"))
     ]
 
     # Perhaps define some connectors as having a specific purpose- i.e. a 5V GPIO
@@ -90,25 +99,17 @@ class MercuryPlatform(XilinxSpartan3APlatform):
                  Attrs(IOSTANDARD="LVTTL")),
     ]
 
-    gpio_sram_bus = [
-        Resource("gpio_sram_bus", 0,
-            Subsignal("ce", PinsN("P3", dir="o")),  # Memory chip-enable.
-            # Called MEM_CEN in schematic.
-            Subsignal("bussw_oe", Pins("P30N", dir="o")),  # 5V tolerant GPIO
-            # is shared w/ memory using this pin.
-            Subsignal("a", Pins(""" 1  2  3  4  5  6  7  8  9 10
-                                   11 12 13 14 15 16 17 18 19 20""", dir="o",
-                                conn=("gpio", 0))),
-            # A19 is actually unused- free for GPIO
-            # 8-bit data bus
-            Subsignal("d", Pins("21 22 23 24 25 26 27 28", dir="io",
-                                conn=("gpio", 0))),
-            Subsignal("we", PinsN("29", dir="o", conn=("gpio", 0))),
-            # "Unused" is only used by GPIO, but is included here for
-            # consistency.
-            Subsignal("unused", Pins("30", dir="io", conn=("gpio", 0))),
-            # Subsignal("oe_n", Pins()),  # If OE wasn't tied to ground on
-            # Mercury, this pin would be here.
+    sram = [
+        SRAMResource(0,
+            cs="P3", we="gpio:29",
+            # According to the schematic, A19/Pin 25 on the SRAM is wired to
+            # gpio:20. However, according to the SRAM's datasheet, pin 25 is a
+            # NC. Do not expose for now.
+            a=""" gpio:1  gpio:2  gpio:3  gpio:4  gpio:5  gpio:6  gpio:7
+                  gpio:8  gpio:9 gpio:10 gpio:11 gpio:12 gpio:13 gpio:14
+                 gpio:15 gpio:16 gpio:17 gpio:18 gpio:19""",
+            d="""gpio:21 gpio:22 gpio:23 gpio:24 gpio:25 gpio:26 gpio:27
+                 gpio:28""",
             Attrs(IOSTANDARD="LVTTL", SLEW="FAST")
         )
     ]
