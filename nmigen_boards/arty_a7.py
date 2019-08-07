@@ -116,7 +116,7 @@ class ArtyA7Platform(Xilinx7SeriesPlatform):
             Subsignal("tx_en",   Pins("H15", dir="o")),
             Subsignal("tx_data", Pins("H14 J14 J13 H17", dir="o")),
             Subsignal("rx_clk",  Pins("F15", dir="i")),
-            Subsignal("rx_dv",   Pins("G16", dir="i"), Attrs(PULLDOWN="TRUE")),
+            Subsignal("rx_dv",   Pins("G16", dir="i"), Attrs(PULLDOWN="TRUE")), # strap to select MII
             Subsignal("rx_er",   Pins("C17", dir="i")),
             Subsignal("rx_data", Pins("D18 E17 E18 G17", dir="i")),
             Subsignal("col",     Pins("D17", dir="i")),
@@ -130,7 +130,7 @@ class ArtyA7Platform(Xilinx7SeriesPlatform):
             Subsignal("tx_en",     Pins("H15", dir="o")),
             Subsignal("tx_data",   Pins("H14 J14", dir="o")),
             Subsignal("rx_crs_dv", Pins("G14", dir="i")),
-            Subsignal("rx_dv",     Pins("G16", dir="i"), Attrs(PULLUP="TRUE")),
+            Subsignal("rx_dv",     Pins("G16", dir="i"), Attrs(PULLUP="TRUE")), # strap to select RMII
             Subsignal("rx_er",     Pins("C17", dir="i")),
             Subsignal("rx_data",   Pins("D18 E17", dir="i")),
             Attrs(IOSTANDARD="LVCMOS33")
