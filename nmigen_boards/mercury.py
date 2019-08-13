@@ -103,7 +103,7 @@ class MercuryPlatform(XilinxSpartan3APlatform):
         SRAMResource(0,
             cs="P3", we="gpio_0:29",
             # According to the schematic, A19/Pin 25 on the SRAM is wired to
-            # gpio-):20. However, according to the SRAM's datasheet, pin 25 is
+            # gpio-0:20. However, according to the SRAM's datasheet, pin 25 is
             # a NC. Do not expose for now.
             a=""" gpio_0:1  gpio_0:2  gpio_0:3  gpio_0:4  gpio_0:5  gpio_0:6
                   gpio_0:7  gpio_0:8  gpio_0:9 gpio_0:10 gpio_0:11 gpio_0:12
