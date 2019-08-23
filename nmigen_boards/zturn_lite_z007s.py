@@ -71,5 +71,6 @@ class ZTurnLiteZ007SPlatform(Xilinx7SeriesPlatform):
             "-   -   "
             "-   -   "
             "-   -   "
-            "-   -   "),
+            "-   -   "
+        ),
     ]
