@@ -65,44 +65,40 @@ class MisterPlatform(IntelPlatform):
         # MiSTer SDRAM Board (required)
         # https://github.com/MiSTer-devel/Hardware_MiSTer/blob/master/releases/sdram_xs_2.2.pdf
         SDRAMResource(0,
-            clk="gpio_0:20", cs="gpio_0:33", we="gpio_0:27", ras="gpio_0:32", cas="gpio_0:31",
-            ba="gpio_0:34 gpio_0:35", a="""
-            gpio_0:37 gpio_0:38 gpio_0:39 gpio_0:40 gpio_0:28 gpio_0:25
-            gpio_0:26 gpio_0:23 gpio_0:24 gpio_0:21 gpio_0:36 gpio_0:22 gpio_0:19
-            """, dq="""
-            gpio_0:1  gpio_0:2  gpio_0:3  gpio_0:4  gpio_0:5  gpio_0:6  gpio_0:7  gpio_0:8
-            gpio_0:18 gpio_0:17 gpio_0:16 gpio_0:15 gpio_0:14 gpio_0:13 gpio_0:9  gpio_0:10
-            """, dqm="", attrs=Attrs(io_standard="3.3-V LVCMOS")),
+            clk="20", cs="33", we="27", ras="32", cas="31",
+            ba="34 35", a="37 38 39 40 28 25 26 23 24 21 36 22 19",
+            dq="1 2 3 4 5 6 7 8 18 17 16 15 14 13 9 10",
+            dqm="", conn=("gpio_0", 1), attrs=Attrs(io_standard="3.3-V LVCMOS")),
 
         # MiSTer I/O Board (optional, but highly recommended)
         # https://github.com/MiSTer-devel/Hardware_MiSTer/blob/master/releases/iobrd_6.0.pdf
-        Resource("power_led", 0, PinsN("1", dir="o", conn=("gpio", 1)), Attrs(io_standard="3.3-V LVTTL")),
-        Resource("disk_led", PinsN("3", dir="o", conn=("gpio", 1)), Attrs(io_standard="3.3-V LVTTL")),
-        Resource("user_led", PinsN("5", dir="o", conn=("gpio", 1)), Attrs(io_standard="3.3-V LVTTL")),
+        Resource("power_led", 0, PinsN("1", dir="o", conn=("gpio_1", 1)), Attrs(io_standard="3.3-V LVTTL")),
+        Resource("disk_led", PinsN("3", dir="o", conn=("gpio_1", 1)), Attrs(io_standard="3.3-V LVTTL")),
+        Resource("user_led", PinsN("5", dir="o", conn=("gpio_1", 1)), Attrs(io_standard="3.3-V LVTTL")),
 
-        Resource("reset_switch", 0, PinsN("17", dir="i", conn=("gpio", 1)), Attrs(io_standard="3.3-V LVTTL")),
-        Resource("osd_switch", 0, PinsN("13", dir="i", conn=("gpio", 1)), Attrs(io_standard="3.3-V LVTTL")),
-        Resource("user_switch", 0, PinsN("15", dir="i", conn=("gpio", 1)), Attrs(io_standard="3.3-V LVTTL")),
+        Resource("reset_switch", 0, PinsN("17", dir="i", conn=("gpio_1", 1)), Attrs(io_standard="3.3-V LVTTL")),
+        Resource("osd_switch", 0, PinsN("13", dir="i", conn=("gpio_1", 1)), Attrs(io_standard="3.3-V LVTTL")),
+        Resource("user_switch", 0, PinsN("15", dir="i", conn=("gpio_1", 1)), Attrs(io_standard="3.3-V LVTTL")),
 
         Resource("audio", 0,
-            Subsignal("l", Pins("2", dir="o", conn=("gpio", 1))),
-            Subsignal("r", Pins("7", dir="o", conn=("gpio", 1))),
+            Subsignal("l", Pins("2", dir="o", conn=("gpio_1", 1))),
+            Subsignal("r", Pins("7", dir="o", conn=("gpio_1", 1))),
             Attrs(io_standard="3.3-V LVTTL")),
 
-        Resource("toslink", 0, Pins("9", dir="o", conn=("gpio", 1))),
+        Resource("toslink", 0, Pins("9", dir="o", conn=("gpio_1", 1))),
 
         *SDCardResources(0,
-            clk="gpio_1:13", cmd="gpio_1:6", 
-            dat0="gpio_1:16", dat1="gpio_1:18", dat2="gpio_1:4", dat3="gpio_1:6",
-            attrs=Attrs(io_standard="3.3-V LVTTL")),
+            clk="13", cmd="6", 
+            dat0="16", dat1="18", dat2="4", dat3="6",
+            conn=("gpio_1", 1), attrs=Attrs(io_standard="3.3-V LVTTL")),
 
         # The schematic is difficult to understand here...
         Resource("vga", 0,
-            Subsignal("r", Pins("28 32 34 36 38 40", dir="o", conn=("gpio", 1))),
-            Subsignal("g", Pins("27 31 33 35 37 39", dir="o", conn=("gpio", 1))),
-            Subsignal("b", Pins("21 23 25 26 24 24", dir="o", conn=("gpio", 1))),
-            Subsignal("hs", Pins("20", dir="o", conn=("gpio", 1))),
-            Subsignal("vs", Pins("19", dir="o", conn=("gpio", 1))),
+            Subsignal("r", Pins("28 32 34 36 38 40", dir="o", conn=("gpio_1", 1))),
+            Subsignal("g", Pins("27 31 33 35 37 39", dir="o", conn=("gpio_1", 1))),
+            Subsignal("b", Pins("21 23 25 26 24 24", dir="o", conn=("gpio_1", 1))),
+            Subsignal("hs", Pins("20", dir="o", conn=("gpio_1", 1))),
+            Subsignal("vs", Pins("19", dir="o", conn=("gpio_1", 1))),
             Attrs(io_standard="3.3-V LVTTL"))
     ]
     connectors  = [
