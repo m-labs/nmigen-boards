@@ -45,13 +45,13 @@ class TinyFPGABXPlatform(LatticeICE40Platform):
         ),
     ]
     flashmap = {
-      "device": "AT25SF081-SSHD-B",
-      "addrmap": {
-        "bootloader": (0x00000,0x2FFFF),
-        "userimage":  (0x30000,0x4FFFF),
-        "userdata":   (0x50000,0xFBFFF),
-        "desc.tgz":   (0xFC000,0xFFFFF),
-      }
+        "device": "AT25SF081-SSHD-B",
+        "addrmap": {
+            "bootloader": (0x00000,0x2FFFF),
+            "userimage":  (0x30000,0x4FFFF),
+            "userdata":   (0x50000,0xFBFFF),
+            "desc.tgz":   (0xFC000,0xFFFFF),
+        }
     }
 
     def toolchain_program(self, products, name):
