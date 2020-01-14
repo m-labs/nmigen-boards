@@ -36,10 +36,10 @@ class Nexys4DDRPlatform(Xilinx7SeriesPlatform):
         Display7SegResource(0,
             a="T10", b="R10", c="K16", d="K13", e="P15",
             f="T11", g="L18", dp="H15", invert=True,
-            attrs=Attrs(iIOSTANDARD="LVCMOS33")),
+            attrs=Attrs(IOSTANDARD="LVCMOS33")),
         Resource("display_7seg_an", 0,
             PinsN("J17 J18 T9 J14 P14 T14 K2 U13", dir="o"),
-            Attrs(iIOSTANDARD="LVCMOS33")),
+            Attrs(IOSTANDARD="LVCMOS33")),
 
         Resource("button_reset", 0,
             PinsN("C12", dir="i"), Attrs(IOSTANDARD="LVCMOS33")),
