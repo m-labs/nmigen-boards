@@ -152,7 +152,7 @@ class Nexys4DDRPlatform(Xilinx7SeriesPlatform):
                 "write_cfgmem -force -format bin -interface spix4 -size 16 "
                 "-loadbit \"up 0x0 {name}.bit\" -file {name}.bin".format(name=name),
             "add_constraints":
-                "set_property INTERNAL_VREF 0.675 [get_iobanks 34]"
+                "set_property INTERNAL_VREF 0.9 [get_iobanks 34]"
         }
         return super().toolchain_prepare(fragment, name, **overrides, **kwargs)
 
