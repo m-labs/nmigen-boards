@@ -69,9 +69,12 @@ class Nexys4DDRPlatform(Xilinx7SeriesPlatform):
         Resource("sd_card_reset", 0,
             Pins("E2", dir="o"), Attrs(IOSTANDARD="LVCMOS33")),
 
-        SPIResource("accelerometer", 0,                     # ADXL362
-            cs="D15", clk="F15", mosi="F14", miso="E15", int="B13 C16",
+        SPIResource("accelerometer_spi", 0,                 # ADXL362
+            cs="D15", clk="F15", mosi="F14", miso="E15",
             attrs=Attrs(IOSTANDARD="LVCMOS33")),
+        Resource("accelerometer_int", 0,
+            Pins("B13 C16", dir="i"),
+            Attrs(IOSTANDARD="LVCMOS33", PULLUP="TRUE")),
 
         Resource("temp_sensor", 0,                          # ADT7420
             Subsignal("scl", Pins("C14", dir="o")),
